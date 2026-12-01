@@ -22,7 +22,7 @@ final class BackwardCompatibleClassMethodReturnTypeOverrideGuard
         $this->originalGuard = $originalGuard;
     }
 
-    public function shouldSkipClassMethod(ClassMethod $node): bool
+    public function shouldSkipClassMethod(ClassMethod $node, bool $treatFinalAnnotationAsFinal): bool
     {
         $scope = ScopeFetcher::fetch($node);
 
@@ -37,7 +37,8 @@ final class BackwardCompatibleClassMethodReturnTypeOverrideGuard
 
         return ! MethodOverrideSafety::isSafeToModify(
             $node,
-            $scopeClassReflection instanceof ClassReflection && $scopeClassReflection->isFinalByKeyword()
+            $scopeClassReflection instanceof ClassReflection
+                && MethodOverrideSafety::isClassFinal($scopeClassReflection, $treatFinalAnnotationAsFinal)
         );
     }
 
@@ -46,10 +47,10 @@ final class BackwardCompatibleClassMethodReturnTypeOverrideGuard
      * class methods: mark every method this guard would skip with a temporary
      * return type, so the original rule leaves it alone.
      */
-    public function protectMethodsIfNeeded(ClassLike $classLike): void
+    public function protectMethodsIfNeeded(ClassLike $classLike, bool $treatFinalAnnotationAsFinal): void
     {
         foreach ($classLike->getMethods() as $method) {
-            if ($method->returnType === null && $this->shouldSkipClassMethod($method)) {
+            if ($method->returnType === null && $this->shouldSkipClassMethod($method, $treatFinalAnnotationAsFinal)) {
                 $method->returnType = new Identifier(self::TEMP_TYPE_NAME);
             }
         }

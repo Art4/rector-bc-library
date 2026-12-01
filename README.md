@@ -67,6 +67,31 @@ return RectorConfig::configure()
 
 Start with a low level and raise it iteratively as you gain confidence and run your tests.
 
+### Classes marked with `@final`
+
+By default only the `final` keyword makes a class final. A class that is only marked with the `@final` docblock tag can still be extended, so its signatures stay unchanged.
+
+If the `@final` tag is part of your backward compatibility promise (whoever extends such a class does so at their own risk), enable this option in addition to the set:
+
+```php
+<?php
+
+use Art4\RectorBcLibrary\Rector\BackwardCompatibleRector;
+use Art4\RectorBcLibrary\Set;
+use Rector\Config\RectorConfig;
+
+return RectorConfig::configure()
+    ->withSets([Set::BC_TYPE_DECLARATION])
+    ->withConfiguredRule(BackwardCompatibleRector::class, [
+        BackwardCompatibleRector::TREAT_FINAL_ANNOTATION_AS_FINAL => true, // default: false
+    ])
+;
+```
+
+- The wrapped return type and parameter type rules then treat a `@final` class like a `final` class.
+- Rector's own checks still look for the keyword, so some changes are left out in `@final` classes. For example, `protected` properties stay untyped.
+- The option only has an effect together with the `BC_TYPE_DECLARATION` set, not with `Set::withTypeCoverageLevel()`.
+
 ## Motivation
 
 When Rector adds or narrows type declarations automatically, it usually improves type safety — but it can also introduce breaking changes for downstream projects that extend or override your classes or methods.
@@ -92,7 +117,7 @@ If you are working on an application (not a library) or you control both upstrea
 
 Based on the [Symfony Backward Compatibility Promise](https://symfony.com/doc/current/contributing/code/bc.html) the Rectors only allows this changes in classes:
 
-A "final class" is a class with the `final` keyword. A class that is only marked with the `@final` docblock tag can still be extended, so it counts as not-final.
+A "final class" is a class with the `final` keyword. A class that is only marked with the `@final` docblock tag counts as not-final, unless you enable the option for [classes marked with `@final`](#classes-marked-with-final).
 
 #### Properties
 

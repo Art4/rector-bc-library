@@ -13,9 +13,9 @@ final class BackwardCompatibleParameterTypeOverrideGuard
 {
     private const TEMP_TYPE_NAME = '__SKIP_ADDING_PARAMETER_TYPE__';
 
-    public function protectParametersIfNeeded(ClassMethod $method): void
+    public function protectParametersIfNeeded(ClassMethod $method, bool $treatFinalAnnotationAsFinal): void
     {
-        if (! $this->parametersMustBeProtected($method)) {
+        if (! $this->parametersMustBeProtected($method, $treatFinalAnnotationAsFinal)) {
             return;
         }
 
@@ -35,13 +35,14 @@ final class BackwardCompatibleParameterTypeOverrideGuard
         }
     }
 
-    private function parametersMustBeProtected(ClassMethod $method): bool
+    private function parametersMustBeProtected(ClassMethod $method, bool $treatFinalAnnotationAsFinal): bool
     {
         $class = (ScopeFetcher::fetch($method))->getClassReflection();
 
         return ! MethodOverrideSafety::isSafeToModify(
             $method,
-            $class instanceof ClassReflection && $class->isFinalByKeyword()
+            $class instanceof ClassReflection
+                && MethodOverrideSafety::isClassFinal($class, $treatFinalAnnotationAsFinal)
         );
     }
 }

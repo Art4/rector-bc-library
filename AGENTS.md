@@ -108,7 +108,11 @@ The protect/restore strategy mutates the AST temporarily. Every `protect()` runs
 
 These rules (from README, Symfony BC Promise) determine what changes are safe.
 
-"final" means the `final` keyword: a class with only the `@final` docblock tag can still be extended (#12, opt-in planned in #14). The guards therefore ask `ClassReflection::isFinalByKeyword()`; `ClassReflection::isFinal()` is also `true` for the tag. PHPStan reports anonymous classes as final by keyword. The property guard reads the keyword from the `Class_` node.
+"final" means the `final` keyword: a class with only the `@final` docblock tag can still be extended (#12). The return type and parameter guards decide through `MethodOverrideSafety::isClassFinal()`: `ClassReflection::isFinalByKeyword()` by default, `ClassReflection::isFinal()` (also `true` for the tag) if the consumer enables `BackwardCompatibleRector::TREAT_FINAL_ANNOTATION_AS_FINAL` (#14). PHPStan reports anonymous classes as final by keyword.
+
+The property guard always reads the keyword from the `Class_` node: Rector's own `PropertyTypeChangeGuard` types a `protected` property only in a class with the keyword, so the option cannot change anything there.
+
+The wrapper keeps the option and passes it to the guards as an argument, because the container shares the guard instances between wrapper instances. State in a guard would leak from one configuration into the next (visible in the test suite).
 
 ### Properties
 
@@ -212,6 +216,10 @@ tests/Rector/BackwardCompatibleRector<GuardStrategy>/
         ├── add_<case>.php.inc
         └── skip_<case>.php.inc
 ```
+
+Options of the wrapper have their own unit at the same level, e.g. `tests/Rector/BackwardCompatibleRectorTreatFinalAnnotation/` (configured with `ruleWithConfiguration()`).
+
+PHPStan keeps the first reflection it sees for a class name, across fixtures and test classes. A fixture whose rule reads the class reflection (e.g. a property type) declares its own namespace, otherwise it passes or fails depending on the test order.
 
 ### Test class pattern
 
