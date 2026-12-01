@@ -6,6 +6,7 @@ namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorReturnType\S
 
 use Iterator;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RequiresPhp;
 use Rector\Testing\PHPUnit\AbstractRectorTestCase;
 
 final class StringReturnTypeFromStrictScalarReturnsRectorTest extends AbstractRectorTestCase
@@ -15,6 +16,17 @@ final class StringReturnTypeFromStrictScalarReturnsRectorTest extends AbstractRe
     public function test(string $filePath): void
     {
         $this->doTestFile($filePath);
+    }
+
+    /**
+     * Separate from the data provider: PHP below 8.1 cannot parse an enum.
+     *
+     * @requires PHP 8.1
+     */
+    #[RequiresPhp('>= 8.1')]
+    public function testEnum(): void
+    {
+        $this->doTestFile(__DIR__ . '/FixturePhp81/add_return_simple_on_enum.php.inc');
     }
 
     public static function provideCases(): Iterator

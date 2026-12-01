@@ -37,7 +37,7 @@ final class BackwardCompatibleClassMethodReturnTypeOverrideGuard
 
         return ! MethodOverrideSafety::isSafeToModify(
             $node,
-            $scopeClassReflection instanceof ClassReflection && $scopeClassReflection->isFinal()
+            $scopeClassReflection instanceof ClassReflection && $scopeClassReflection->isFinalByKeyword()
         );
     }
 
