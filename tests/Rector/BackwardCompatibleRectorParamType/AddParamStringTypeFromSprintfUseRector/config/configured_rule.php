@@ -10,11 +10,18 @@ BackwardCompatibleRector::clearContainer();
 
 return static function (RectorConfig $rectorConfig): void {
     BackwardCompatibleRector::setContainer($rectorConfig);
-    BackwardCompatibleRector::addRuleConfiguration(
-        \Rector\TypeDeclaration\Rector\ClassMethod\AddParamStringTypeFromSprintfUseRector::class,
-        BackwardCompatibleRector::GUARD_PARAM_TYPE
-    );
+
+    // String literal instead of ::class: the rule was removed in Rector 2.9
+    $rule = 'Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddParamStringTypeFromSprintfUseRector';
+
+    if (is_a($rule, \Rector\Contract\Rector\RectorInterface::class, true)) {
+        BackwardCompatibleRector::addRuleConfiguration(
+            $rule,
+            BackwardCompatibleRector::GUARD_PARAM_TYPE
+        );
+        $rectorConfig->rule($rule);
+        $rectorConfig->skip([$rule]);
+    }
+
     $rectorConfig->rule(BackwardCompatibleRector::class);
-    $rectorConfig->rule(\Rector\TypeDeclaration\Rector\ClassMethod\AddParamStringTypeFromSprintfUseRector::class);
-    $rectorConfig->skip([\Rector\TypeDeclaration\Rector\ClassMethod\AddParamStringTypeFromSprintfUseRector::class]);
 };
