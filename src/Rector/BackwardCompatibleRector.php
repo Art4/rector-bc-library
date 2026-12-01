@@ -15,6 +15,7 @@ use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\Function_;
 use Rector\Config\RectorConfig;
+use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Contract\Rector\RectorInterface;
 use Rector\Rector\AbstractRector;
 use Rector\ValueObject\PhpVersion;
@@ -22,8 +23,11 @@ use Rector\VersionBonding\Contract\MinPhpVersionInterface;
 use Rector\VersionBonding\PhpVersionedFilter;
 use Symplify\RuleDocGenerator\ValueObject\RuleDefinition;
 
-final class BackwardCompatibleRector extends AbstractRector implements MinPhpVersionInterface
+final class BackwardCompatibleRector extends AbstractRector implements MinPhpVersionInterface, ConfigurableRectorInterface
 {
+    /** Option: treat classes with the "@final" docblock tag like "final" classes, default false */
+    public const TREAT_FINAL_ANNOTATION_AS_FINAL = 'treat_final_annotation_as_final';
+
     public const GUARD_RETURN_TYPE = 'returnType';
     public const GUARD_PARAM_TYPE = 'paramType';
     public const GUARD_PARAM_TYPE_ON_CLASS = 'paramTypeOnClass';
@@ -42,6 +46,9 @@ final class BackwardCompatibleRector extends AbstractRector implements MinPhpVer
      */
     private $activeOriginals = [];
 
+    /** @var bool */
+    private $treatFinalAnnotationAsFinal = false;
+
     /** @var BackwardCompatibleClassMethodReturnTypeOverrideGuard */
     private $classMethodReturnTypeOverrideGuard;
     /** @var BackwardCompatibleParameterTypeOverrideGuard */
@@ -57,6 +64,37 @@ final class BackwardCompatibleRector extends AbstractRector implements MinPhpVer
         $this->classMethodReturnTypeOverrideGuard = $classMethodReturnTypeOverrideGuard;
         $this->parameterTypeOverrideGuard = $parameterTypeOverrideGuard;
         $this->propertyTypeOverrideGuard = $propertyTypeOverrideGuard;
+    }
+
+    /**
+     * @param mixed[] $configuration
+     */
+    public function configure(array $configuration): void
+    {
+        $unknownKeys = array_diff(array_keys($configuration), [self::TREAT_FINAL_ANNOTATION_AS_FINAL]);
+
+        if ($unknownKeys !== []) {
+            throw new \InvalidArgumentException(\sprintf(
+                'Unknown configuration key "%s" for %s',
+                implode('", "', $unknownKeys),
+                self::class
+            ));
+        }
+
+        $treatFinalAnnotationAsFinal = \array_key_exists(self::TREAT_FINAL_ANNOTATION_AS_FINAL, $configuration)
+            ? $configuration[self::TREAT_FINAL_ANNOTATION_AS_FINAL]
+            : false;
+
+        if (! \is_bool($treatFinalAnnotationAsFinal)) {
+            throw new \InvalidArgumentException(\sprintf(
+                'The configuration "%s" of %s must be a boolean',
+                self::TREAT_FINAL_ANNOTATION_AS_FINAL,
+                self::class
+            ));
+        }
+
+        // Kept here and passed to the guards: the container shares the guard instances
+        $this->treatFinalAnnotationAsFinal = $treatFinalAnnotationAsFinal;
     }
 
     /**
@@ -212,7 +250,7 @@ final class BackwardCompatibleRector extends AbstractRector implements MinPhpVer
     {
         switch ($guard) {
             case self::GUARD_RETURN_TYPE:
-                if ($node instanceof ClassMethod && $this->classMethodReturnTypeOverrideGuard->shouldSkipClassMethod($node)) {
+                if ($node instanceof ClassMethod && $this->classMethodReturnTypeOverrideGuard->shouldSkipClassMethod($node, $this->treatFinalAnnotationAsFinal)) {
                     return null;
                 }
 
@@ -220,7 +258,7 @@ final class BackwardCompatibleRector extends AbstractRector implements MinPhpVer
                 try {
                     // Rector >= 2.8 moved some rules from ClassMethod to class-level nodes
                     if ($node instanceof ClassLike) {
-                        $this->classMethodReturnTypeOverrideGuard->protectMethodsIfNeeded($node);
+                        $this->classMethodReturnTypeOverrideGuard->protectMethodsIfNeeded($node, $this->treatFinalAnnotationAsFinal);
                     }
 
                     /** @var ?Node $result */
@@ -236,7 +274,7 @@ final class BackwardCompatibleRector extends AbstractRector implements MinPhpVer
             case self::GUARD_PARAM_TYPE:
                 try {
                     if ($node instanceof ClassMethod) {
-                        $this->parameterTypeOverrideGuard->protectParametersIfNeeded($node);
+                        $this->parameterTypeOverrideGuard->protectParametersIfNeeded($node, $this->treatFinalAnnotationAsFinal);
                     }
 
                     /** @var ?Node $return */
@@ -253,7 +291,7 @@ final class BackwardCompatibleRector extends AbstractRector implements MinPhpVer
                 try {
                     if ($node instanceof Class_) {
                         foreach ($node->getMethods() as $method) {
-                            $this->parameterTypeOverrideGuard->protectParametersIfNeeded($method);
+                            $this->parameterTypeOverrideGuard->protectParametersIfNeeded($method, $this->treatFinalAnnotationAsFinal);
                         }
                     }
 
