@@ -304,6 +304,8 @@ vendor/bin/phpunit --filter testGetTypeDeclarationRulesReturnsExplicitAllowlist
 vendor/bin/phpunit tests/Rector/BackwardCompatibleRectorParamType/AddParamTypeFromPropertyTypeRector
 ```
 
+**Test order:** `phpunit.xml.dist` runs the tests in random order, locally and in CI. PHPUnit prints the seed at the start of a run; reproduce a failure with `vendor/bin/phpunit --random-order-seed=<seed>`. A failure that only some seeds show is a dependency between tests (shared class name, static or container state): fix the dependency.
+
 ---
 
 ## CI Pipeline (.gitlab-ci.yml)
