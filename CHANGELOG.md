@@ -9,12 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Support Rector 2.9. Rector 2.9 removes ten rules that it deprecated before: seven of them are wrapped by this library (`ParamTypeByParentCallTypeRector`, `AddParamStringTypeFromSprintfUseRector`, `ParamTypeByMethodCallTypeRector`, `ObjectParamTypeByMethodCallTypeRector`, `ScalarParamTypeByMethodCallTypeRector`, `ArrayParamTypeByMethodCallTypeRector`, `StrictStringParamConcatRector`), three were passed through. The set keeps using them with the Rector versions that still ship them
 - Add the option `BackwardCompatibleRector::TREAT_FINAL_ANNOTATION_AS_FINAL` (default `false`): with `->withConfiguredRule()` the wrapped return type and parameter type rules treat classes with the `@final` docblock tag like `final` classes. `protected` properties stay untyped, because Rector types them only in classes with the `final` keyword ([#14](https://gitlab.com/Art4/rector-bc-library/-/work_items/14))
 - Run the PHPUnit suite on PHP 8.6 in CI. The `php:8.6-cli` image lacks the `mbstring` extension PHPUnit needs, so the job installs it
+- Full PHPUnit suite passes against every published Rector release admitted by `>=2.6.7, <2.10` (2.6.7, 2.7.0, 2.8.0–2.8.5, 2.9.0–2.9.2), run on PHP 8.3 on 2026-12-01. The next audit only needs to cover releases published after 2.9.2.
 
 ### Changed
 
-- Limit supported Rector versions to `>=2.6.7, <2.9` (was `>=2.5.8, <2.9`): drops Rector 2.5 and 2.6.0–2.6.6. These releases fail on every processed file with `Call to undefined method FuncCall::isPartialFunctionApplication()` when the newest PHPStan is installed, because they do not require a PHPStan version that is compatible. They only run with PHPStan pinned to 2.3.4. The CI lower bound job now tests 2.6.7
+- Support Rector `>=2.6.7, <2.10` (was `>=2.5.8, <2.9`): drops Rector 2.5 and 2.6.0–2.6.6. These releases fail on every processed file with `Call to undefined method FuncCall::isPartialFunctionApplication()` when the newest PHPStan is installed, because they do not require a PHPStan version that is compatible. They only run with PHPStan pinned to 2.3.4. The CI lower bound job now tests 2.6.7
 
 ### Fixed
 

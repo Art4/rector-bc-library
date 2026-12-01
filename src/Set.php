@@ -130,10 +130,10 @@ final class Set
         \Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromGetRepositoryDocblockRector::class,
         \Rector\TypeDeclaration\Rector\FunctionLike\AddParamTypeSplFixedArrayRector::class,
         // Group F: Not type-declaration changes
-        \Rector\TypeDeclaration\Rector\Empty_\EmptyOnNullableObjectToInstanceOfRector::class,
+        'Rector\\TypeDeclaration\\Rector\\Empty_\\EmptyOnNullableObjectToInstanceOfRector', // Rector < 2.9
         \Rector\CodeQuality\Rector\Class_\ReturnIteratorInDataProviderRector::class,
-        \Rector\TypeDeclaration\Rector\BooleanAnd\BinaryOpNullableToInstanceofRector::class,
-        \Rector\TypeDeclaration\Rector\While_\WhileNullableToInstanceofRector::class,
+        'Rector\\TypeDeclaration\\Rector\\BooleanAnd\\BinaryOpNullableToInstanceofRector', // Rector < 2.9
+        'Rector\\TypeDeclaration\\Rector\\While_\\WhileNullableToInstanceofRector', // Rector < 2.9
     ];
 
     /**
@@ -149,8 +149,8 @@ final class Set
             \Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
             \Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => BackwardCompatibleRector::GUARD_PROPERTY_TYPE,
             \Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE_ON_CLASS,
-            \Rector\TypeDeclaration\Rector\ClassMethod\ParamTypeByParentCallTypeRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE_ON_CLASS,
-            \Rector\TypeDeclaration\Rector\ClassMethod\AddParamStringTypeFromSprintfUseRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
+            'Rector\\TypeDeclaration\\Rector\\ClassMethod\\ParamTypeByParentCallTypeRector' => BackwardCompatibleRector::GUARD_PARAM_TYPE_ON_CLASS, // Rector < 2.9
+            'Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddParamStringTypeFromSprintfUseRector' => BackwardCompatibleRector::GUARD_PARAM_TYPE, // Rector < 2.9
             \Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeFromPropertyTypeRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
             \Rector\TypeDeclaration\Rector\ClassMethod\AddReturnTypeFromTryCatchTypeRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
             'Rector\\TypeDeclaration\\Rector\\ClassMethod\\AddVoidReturnTypeWhereNoReturnRector' => BackwardCompatibleRector::GUARD_RETURN_TYPE, // Rector < 2.8
@@ -160,10 +160,10 @@ final class Set
             'Rector\\TypeDeclaration\\Rector\\ClassMethod\\BoolReturnTypeFromBooleanConstAndStrictReturnsRector' => BackwardCompatibleRector::GUARD_RETURN_TYPE, // Rector >= 2.7
             \Rector\TypeDeclaration\Rector\ClassMethod\NumericReturnTypeFromStrictReturnsRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
             \Rector\TypeDeclaration\Rector\ClassMethod\NumericReturnTypeFromStrictScalarReturnsRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
-            \Rector\TypeDeclaration\Rector\ClassMethod\ParamTypeByMethodCallTypeRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
-            \Rector\TypeDeclaration\Rector\ClassMethod\ObjectParamTypeByMethodCallTypeRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
-            \Rector\TypeDeclaration\Rector\ClassMethod\ScalarParamTypeByMethodCallTypeRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
-            \Rector\TypeDeclaration\Rector\ClassMethod\ArrayParamTypeByMethodCallTypeRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
+            'Rector\\TypeDeclaration\\Rector\\ClassMethod\\ParamTypeByMethodCallTypeRector' => BackwardCompatibleRector::GUARD_PARAM_TYPE, // Rector < 2.9
+            'Rector\\TypeDeclaration\\Rector\\ClassMethod\\ObjectParamTypeByMethodCallTypeRector' => BackwardCompatibleRector::GUARD_PARAM_TYPE, // Rector < 2.9
+            'Rector\\TypeDeclaration\\Rector\\ClassMethod\\ScalarParamTypeByMethodCallTypeRector' => BackwardCompatibleRector::GUARD_PARAM_TYPE, // Rector < 2.9
+            'Rector\\TypeDeclaration\\Rector\\ClassMethod\\ArrayParamTypeByMethodCallTypeRector' => BackwardCompatibleRector::GUARD_PARAM_TYPE, // Rector < 2.9
             \Rector\TypeDeclaration\Rector\ClassMethod\ReturnNullableTypeRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
             \Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnCastRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
             \Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnDirectArrayRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
@@ -180,7 +180,7 @@ final class Set
             \Rector\TypeDeclaration\Rector\ClassMethod\StringReturnTypeFromStrictScalarReturnsRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
             \Rector\TypeDeclaration\Rector\ClassMethod\StringReturnTypeFromStrictStringReturnsRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
             \Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
-            \Rector\TypeDeclaration\Rector\ClassMethod\StrictStringParamConcatRector::class => BackwardCompatibleRector::GUARD_PARAM_TYPE,
+            'Rector\\TypeDeclaration\\Rector\\ClassMethod\\StrictStringParamConcatRector' => BackwardCompatibleRector::GUARD_PARAM_TYPE, // Rector < 2.9
             \Rector\TypeDeclaration\Rector\FunctionLike\AddReturnTypeDeclarationFromYieldsRector::class => BackwardCompatibleRector::GUARD_RETURN_TYPE,
         ];
 

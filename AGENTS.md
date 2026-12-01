@@ -5,7 +5,7 @@
 **art4/rector-bc-library** — a PHP library that wraps 35 of Rector's type-declaration rules to make them backward-compatible safe for library maintainers. Instead of blindly adding/narrowing types, each wrapped rule consults a **Guard** that checks whether the change would break downstream consumers that extend or call the modified class. Another 42 type-declaration rules are reviewed as already BC-safe and pass through unwrapped (see `Set::getTypeDeclarationRules()`).
 
 - **PHP:** `^7.4 || ^8.0`
-- **Runtime dependency:** `rector/rector >=2.6.7, <2.9`
+- **Runtime dependency:** `rector/rector >=2.6.7, <2.10`
 - **Dev tools:** PHPUnit, PHPStan (level 10), PHP-CS-Fixer
 
 ---
@@ -249,7 +249,7 @@ final class <TestClassName> extends AbstractRectorTestCase
 
 ### Rules missing or deprecated in some Rector versions
 
-If the original Rector does not exist in every supported Rector version, or is deprecated in some (`DeprecatedInterface` — `BackwardCompatibleRector` then skips it, so `add_*` fixtures would fail), skip in `test()` with `self::markTestSkipped()` and guard the rule registration in `config/configured_rule.php` with `class_exists()`. Never return an empty iterator from the data provider instead: PHPUnit 12 treats an empty data set as an error.
+If the original Rector does not exist in every supported Rector version (added later, or removed like ten deprecated rules in 2.9), or is deprecated in some (`DeprecatedInterface` — `BackwardCompatibleRector` then skips it, so `add_*` fixtures would fail), skip in `test()` with `self::markTestSkipped()` and guard the rule registration in `config/configured_rule.php` with `class_exists()`. Never return an empty iterator from the data provider instead: PHPUnit 12 treats an empty data set as an error.
 
 Reference such a rule as a string literal, not via `::class`: in `Set::getRuleGuardMap()` (the map carries a `@var array<class-string<RectorInterface>, string>`) and in the test config (narrowed with `is_a($rule, RectorInterface::class, true)`). PHPStan reports `::class` of a class missing from the installed Rector as an error, and CI runs PHPStan against the lowest supported Rector too. See `BoolReturnTypeFromBooleanConstAndStrictReturnsRector` (Rector >= 2.7) for an example.
 
@@ -310,14 +310,14 @@ vendor/bin/phpunit tests/Rector/BackwardCompatibleRectorParamType/AddParamTypeFr
 
 ## CI Pipeline (.gitlab-ci.yml)
 
-| Job                 | PHP Versions     | Rector Versions               | What it runs          |
-|---------------------|------------------|-------------------------------|-----------------------|
-| phpstan-tests       | 7.4, 8.0         | 2.6.7, >=2.6.7, <2.9          | PHPStan               |
-| cs-check            | 8.3              | >=2.6.7, <2.9                 | PHP-CS-Fixer (dry-run) |
-| phpunit-tests       | 7.4, 8.0–8.6     | >=2.6.7, <2.9                 | PHPUnit               |
-| rector-tests        | 8.0              | 2.6.*, 2.7.*, 2.8.*, dev-main | PHPUnit (Rector compat) |
-| rector-tests-legacy | 7.4, 8.0         | 2.3.*, 2.4.*, 2.5.0           | PHPUnit (Rector compat), `allow_failure: true` |
-| phpunit-coverage    | 8.2              | >=2.6.7, <2.9                 | PHPUnit + Xdebug      |
+| Job                 | PHP Versions | Rector Versions                      | What it runs                                   |
+|---------------------|--------------|--------------------------------------|------------------------------------------------|
+| phpstan-tests       | 7.4, 8.0     | 2.6.7, >=2.6.7, <2.10                | PHPStan                                        |
+| cs-check            | 8.3          | >=2.6.7, <2.10                       | PHP-CS-Fixer (dry-run)                         |
+| phpunit-tests       | 7.4, 8.0–8.6 | >=2.6.7, <2.10                       | PHPUnit                                        |
+| rector-tests        | 8.0          | 2.6.*, 2.7.*, 2.8.*, 2.9.*, dev-main | PHPUnit (Rector compat)                        |
+| rector-tests-legacy | 7.4, 8.0     | 2.3.*, 2.4.*, 2.5.0                  | PHPUnit (Rector compat), `allow_failure: true` |
+| phpunit-coverage    | 8.2          | >=2.6.7, <2.10                       | PHPUnit + Xdebug                               |
 
 `rector-tests-legacy` is expected to fail: Rector <=2.4's own test-harness reflection code (`PHPStanContainerMemento`) assumes a private `$container` property on `PHPStan\Parser\RichParser` that no longer exists in any currently-installable PHPStan release — a bug entirely inside `vendor/rector/rector`, fixed upstream in Rector 2.5. It's kept in the pipeline for visibility but non-blocking since it can't be fixed from this repo.
 
