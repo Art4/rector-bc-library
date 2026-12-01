@@ -92,6 +92,8 @@ If you are working on an application (not a library) or you control both upstrea
 
 Based on the [Symfony Backward Compatibility Promise](https://symfony.com/doc/current/contributing/code/bc.html) the Rectors only allows this changes in classes:
 
+A "final class" is a class with the `final` keyword. A class that is only marked with the `@final` docblock tag can still be extended, so it counts as not-final.
+
 #### Properties
 
 | Type of Change allowed?               | final class          | not-final          |

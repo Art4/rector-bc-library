@@ -100,13 +100,15 @@ GUARD_PARAM_TYPE_ON_CLASS wraps the protect/restore around `Class_` nodes and it
 
 ### Warning: Sentinel Pattern
 
-The protect/restore strategy mutates the AST temporarily. If the original Rector throws an exception between `protect()` and `unprotect()`, the AST is left with the sentinel type. Handle with care — the current code does NOT use `try-finally`.
+The protect/restore strategy mutates the AST temporarily. Every `protect()` runs inside a `try` block whose `finally` calls `unprotect()`, so an exception of the original rule leaves no sentinel type behind. Test: `BackwardCompatibleRectorExceptionSafetyTest`.
 
 ---
 
 ## BC Compatibility Rules
 
-These rules (from README, Symfony BC Promise) determine what changes are safe:
+These rules (from README, Symfony BC Promise) determine what changes are safe.
+
+"final" means the `final` keyword: a class with only the `@final` docblock tag can still be extended (#12, opt-in planned in #14). The guards therefore ask `ClassReflection::isFinalByKeyword()`; `ClassReflection::isFinal()` is also `true` for the tag. PHPStan reports anonymous classes as final by keyword. The property guard reads the keyword from the `Class_` node.
 
 ### Properties
 

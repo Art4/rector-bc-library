@@ -41,7 +41,7 @@ final class BackwardCompatibleParameterTypeOverrideGuard
 
         return ! MethodOverrideSafety::isSafeToModify(
             $method,
-            $class instanceof ClassReflection && $class->isFinal()
+            $class instanceof ClassReflection && $class->isFinalByKeyword()
         );
     }
 }
