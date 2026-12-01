@@ -1,6 +1,6 @@
 <?php
 
-namespace Art4\RectorBcLibrary\Tests\BackwardCompatibleReturnNullableTypeRector;
+namespace Art4\RectorBcLibrary\Tests\BackwardCompatibleReturnNullableTypeRector\AddReturnSimpleOnFinalClass;
 
 final class SomeClass
 {
@@ -16,7 +16,7 @@ final class SomeClass
 -----
 <?php
 
-namespace Art4\RectorBcLibrary\Tests\BackwardCompatibleReturnNullableTypeRector;
+namespace Art4\RectorBcLibrary\Tests\BackwardCompatibleReturnNullableTypeRector\AddReturnSimpleOnFinalClass;
 
 final class SomeClass
 {

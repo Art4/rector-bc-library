@@ -1,6 +1,6 @@
 <?php
 
-namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\ParamTypeByParentCallTypeRector\Fixture;
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\ParamTypeByParentCallTypeRector\Fixture\SkipNonFinalClass;
 
 class ParentClass
 {

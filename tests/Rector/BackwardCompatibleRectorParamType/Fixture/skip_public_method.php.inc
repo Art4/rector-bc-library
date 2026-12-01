@@ -1,5 +1,7 @@
 <?php
 
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamType\Fixture\SkipPublicMethod;
+
 class SomeClass
 {
     private string $name;

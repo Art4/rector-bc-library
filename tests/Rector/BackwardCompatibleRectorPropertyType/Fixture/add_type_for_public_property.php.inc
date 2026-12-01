@@ -1,5 +1,7 @@
 <?php
 
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorPropertyType\Fixture\AddTypeForPublicProperty;
+
 class SomeClass
 {
     public $name;
@@ -11,6 +13,8 @@ class SomeClass
 }
 -----
 <?php
+
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorPropertyType\Fixture\AddTypeForPublicProperty;
 
 class SomeClass
 {

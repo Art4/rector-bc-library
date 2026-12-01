@@ -1,6 +1,6 @@
 <?php
 
-namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\AddParamFromDimFetchKeyUseRector\Fixture;
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\AddParamFromDimFetchKeyUseRector\Fixture\AddParameterTypeOnFinalMethod;
 
 class SomeClass
 {
@@ -17,7 +17,7 @@ class SomeClass
 -----
 <?php
 
-namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\AddParamFromDimFetchKeyUseRector\Fixture;
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\AddParamFromDimFetchKeyUseRector\Fixture\AddParameterTypeOnFinalMethod;
 
 class SomeClass
 {

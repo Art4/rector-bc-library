@@ -1,6 +1,6 @@
 <?php
 
-namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamType\ParamTypeByMethodCallTypeRector\Fixture;
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamType\ParamTypeByMethodCallTypeRector\Fixture\SkipOnPublicMethod;
 
 interface SomeTypedService
 {
