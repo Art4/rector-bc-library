@@ -6,7 +6,6 @@ namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorReturnType\S
 
 use Iterator;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\RequiresPhp;
 use Rector\Testing\PHPUnit\AbstractRectorTestCase;
 
 final class StringReturnTypeFromStrictScalarReturnsRectorTest extends AbstractRectorTestCase
@@ -20,12 +19,14 @@ final class StringReturnTypeFromStrictScalarReturnsRectorTest extends AbstractRe
 
     /**
      * Separate from the data provider: PHP below 8.1 cannot parse an enum.
-     *
-     * @requires PHP 8.1
      */
-    #[RequiresPhp('>= 8.1')]
     public function testEnum(): void
     {
+        // no requirement attribute: PHPUnit 9 has none, and PHPUnit 12 ignores the annotation
+        if (\PHP_VERSION_ID < 80100) {
+            self::markTestSkipped('Enums require PHP 8.1');
+        }
+
         $this->doTestFile(__DIR__ . '/FixturePhp81/add_return_simple_on_enum.php.inc');
     }
 

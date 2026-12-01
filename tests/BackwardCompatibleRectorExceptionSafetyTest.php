@@ -32,10 +32,9 @@ require_once __DIR__ . '/Fixture/ThrowingRector.php';
  * The wrapper protects members with a sentinel type while the original rule
  * runs. If the original rule throws, the AST must not keep the sentinel.
  *
- * Runs in its own process: the test builds PhpParser nodes before the first
- * Rector test loads Rector's bundled php-parser (preload.php). In one process
- * with Xdebug coverage this ends in the fatal error "Cannot declare class
- * PhpParser\Node\UseItem" (issue #11).
+ * Runs in its own process: the bare RectorConfig used as container here can no
+ * longer create the original rule (CreateServiceException) once an earlier test
+ * of the same process has built Rector's full container.
  *
  * @runTestsInSeparateProcesses
  */
