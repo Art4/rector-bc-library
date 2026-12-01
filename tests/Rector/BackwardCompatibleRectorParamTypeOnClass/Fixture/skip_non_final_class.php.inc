@@ -1,5 +1,7 @@
 <?php
 
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\Fixture\SkipNonFinalClass;
+
 class SomeClass
 {
     public function get($key)

@@ -1,5 +1,7 @@
 <?php
 
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorPropertyType\Fixture\SkipProtectedPropertyInFinalDocblockClass;
+
 /**
  * @final
  */

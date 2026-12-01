@@ -1,5 +1,7 @@
 <?php
 
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorReturnType\Fixture\AddReturnOnFinalClass;
+
 final class SomeClass
 {
     public function getValues()
@@ -10,6 +12,8 @@ final class SomeClass
 }
 -----
 <?php
+
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorReturnType\Fixture\AddReturnOnFinalClass;
 
 final class SomeClass
 {

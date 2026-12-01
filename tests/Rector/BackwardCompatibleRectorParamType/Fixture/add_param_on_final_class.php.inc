@@ -1,5 +1,7 @@
 <?php
 
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamType\Fixture\AddParamOnFinalClass;
+
 final class SomeClass
 {
     private string $name;
@@ -11,6 +13,8 @@ final class SomeClass
 }
 -----
 <?php
+
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamType\Fixture\AddParamOnFinalClass;
 
 final class SomeClass
 {

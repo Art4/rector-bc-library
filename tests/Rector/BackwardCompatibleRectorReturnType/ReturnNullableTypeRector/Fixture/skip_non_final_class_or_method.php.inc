@@ -1,6 +1,6 @@
 <?php
 
-namespace Art4\RectorBcLibrary\Tests\BackwardCompatibleReturnNullableTypeRector;
+namespace Art4\RectorBcLibrary\Tests\BackwardCompatibleReturnNullableTypeRector\SkipNonFinalClassOrMethod;
 
 class SomeClass
 {

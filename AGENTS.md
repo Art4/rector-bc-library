@@ -219,7 +219,7 @@ tests/Rector/BackwardCompatibleRector<GuardStrategy>/
 
 Options of the wrapper have their own unit at the same level, e.g. `tests/Rector/BackwardCompatibleRectorTreatFinalAnnotation/` (configured with `ruleWithConfiguration()`).
 
-PHPStan keeps the first reflection it sees for a class name, across fixtures and test classes. A fixture whose rule reads the class reflection (e.g. a property type) declares its own namespace, otherwise it passes or fails depending on the test order.
+PHPStan keeps the first reflection it sees for a class or function name, across fixtures and test classes, so a shared name makes a test depend on the execution order. Every fixture declares its own namespace: the namespace of its directory plus the file name in CamelCase, e.g. `…\Fixture\SkipProtectedProperty` for `skip_protected_property.php.inc`. `FixtureClassNamesTest` fails on a name declared by two fixtures.
 
 ### Test class pattern
 
@@ -265,6 +265,8 @@ A fixture is a before/after pair separated by `-----`:
 ```php
 <?php
 // Before: untyped public method in non-final class
+namespace Art4\RectorBcLibrary\Tests\Rector\<Directory>\Fixture\SkipNonFinalClass;
+
 class SomeClass
 {
     public function getData()
@@ -301,6 +303,8 @@ vendor/bin/phpunit tests/SetTest.php
 vendor/bin/phpunit --filter testGetTypeDeclarationRulesReturnsExplicitAllowlist
 vendor/bin/phpunit tests/Rector/BackwardCompatibleRectorParamType/AddParamTypeFromPropertyTypeRector
 ```
+
+**Test order:** `phpunit.xml.dist` runs the tests in random order, locally and in CI. PHPUnit prints the seed at the start of a run; reproduce a failure with `vendor/bin/phpunit --random-order-seed=<seed>`. A failure that only some seeds show is a dependency between tests (shared class name, static or container state): fix the dependency.
 
 ---
 

@@ -1,5 +1,7 @@
 <?php
 
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\Fixture\AddParamOnFinalClass;
+
 final class SomeClass
 {
     public function get($key)
@@ -14,6 +16,8 @@ final class SomeClass
 }
 -----
 <?php
+
+namespace Art4\RectorBcLibrary\Tests\Rector\BackwardCompatibleRectorParamTypeOnClass\Fixture\AddParamOnFinalClass;
 
 final class SomeClass
 {
